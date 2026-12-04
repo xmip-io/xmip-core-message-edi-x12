@@ -3,7 +3,7 @@ name = "xmip-core-message-edi-x12"
 version.workspace = true
 edition.workspace = true
 license.workspace = true
-repository = "https://github.com/IlleNilsson/xmip-core-message-edi-x12"
+repository = "https://github.com/xmip-io/xmip-core-message-edi-x12"
 description = "ASC X12 shape: an ISA interchange as segments named by their tag, the first ST01 as the announced type; the one reader of the ISA, which the X12 contract reads an interchange's head by. A xmip-core-message technology."
 publish.workspace = true
 
