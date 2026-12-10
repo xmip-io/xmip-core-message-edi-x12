@@ -81,10 +81,10 @@ impl Shape for X12 {
     fn shape(&self, stream: &Stream) -> Result<Shaped, ShapeError> {
         let bytes = message::loaded(self.technology(), stream)?;
         let delimiters = delimiters(bytes)?;
-        let segments = segment::segments(bytes, &delimiters)
+        let segments = segment::segments(bytes, delimiters)
             .map_err(|stop| ShapeError::refused("edi-x12", stop))?;
         let message_type = segment::first(&segments, "ST")
-            .and_then(|st| st.element(0, &delimiters))
+            .and_then(|st| st.element(0, delimiters))
             .filter(|kind| !kind.is_empty())
             .map(|kind| String::from_utf8_lossy(kind).into_owned());
         let media = stream.media_type().unwrap_or("application/edi-x12");
@@ -217,10 +217,7 @@ check but not the envelope check, which wants separators in place."
         assert_eq!(by_media.map(Shape::technology), Some("edi-x12"));
         let by_look = message::choose(&shapes, &stream(&order(), None)).expect("held");
         assert_eq!(by_look.map(Shape::technology), Some("edi-x12"));
-        assert!(
-            message::choose(&shapes, &stream(b"STX=", None))
-                .expect("held")
-                .is_none()
-        );
+        let nothing = message::choose(&shapes, &stream(b"STX=", None)).expect("held");
+        assert_eq!(nothing.map(Shape::technology), None);
     }
 }
